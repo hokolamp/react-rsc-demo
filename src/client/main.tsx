@@ -1,7 +1,7 @@
 import type {} from "react/canary";
 import React, { use } from "react";
 import ReactDOM from "react-dom/client";
-import { Clock } from "./Clock";
+import { Clock } from "./Clock.js";
 
 // @ts-expect-error
 globalThis.__webpack_chunk_load__ = async (chunkId: string) => {
@@ -35,16 +35,8 @@ async function render() {
   // @ts-expect-error
   const { createFromFetch } = await import("react-server-dom-webpack/client");
 
-  const dataFromServer = `1:I["Clock.tsx",["pika"],"Clock"]
-0:["$","div",null,{"children":[["$","h1",null,{"children":"React Server Components example"}],[["$","p",null,{"children":"Hello, world!"}],["$","$L1",null,{}]]]}]
-`;
-  /*
-const dataFromServer = `0:["$","div",null,{"children":[["$","h1",null,{"children":"React Server Components example"}],["$","p",null,{"children":"Hello, world!"}]]}]
-`;
-*/
-
   const root = document.getElementById("app")!;
-  const chunk = createFromFetch(fetch("http://localhost:3000/"));
+  const chunk = createFromFetch(fetch("http://localhost:3000/rsc"));
 
   const Container: React.FC = () => {
     return use(chunk);
