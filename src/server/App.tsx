@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { Delay } from "./Delay.js";
 import { Page } from "./Page.js";
 
 /*
@@ -20,6 +22,9 @@ export const App: React.FC = () => {
   return (
     <Page>
       <p>Hello, world!</p>
+      <Suspense fallback={<p>Loading delay...</p>}>
+        <Delay seconds={5} />
+      </Suspense>
       <Clock />
     </Page>
   );

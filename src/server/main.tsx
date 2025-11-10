@@ -16,13 +16,13 @@ const bundlerConfig = {
 const server = http.createServer((req, res) => {
   const url = new URL(req.url || "", `http://${req.headers.host}`);
   if (url.pathname === "/") {
-    res.setHeader("Content-Type", "text/html");
+    res.writeHead(200, { "Content-Type": "text/html" });
     fs.createReadStream("dist/client/index.html").pipe(res);
   } else if (url.pathname === "/js/main.js") {
-    res.setHeader("Content-Type", "application/javascript");
+    res.writeHead(200, { "Content-Type": "application/javascript" });
     fs.createReadStream("dist/client/js/main.js").pipe(res);
   } else if (url.pathname === "/rsc") {
-    res.setHeader("Content-Type", "text/plain");
+    res.writeHead(200, { "Content-Type": "text/plain" });
     renderToPipeableStream(<App />, bundlerConfig).pipe(res);
   } else {
     res.statusCode = 404;
