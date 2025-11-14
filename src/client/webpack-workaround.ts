@@ -1,4 +1,5 @@
 import { Counter } from "./Counter";
+import { VisibilityToggle } from "./VisibilityToggle";
 
 // @ts-expect-error
 globalThis.__webpack_require__ = function (moduleName) {
@@ -6,6 +7,7 @@ globalThis.__webpack_require__ = function (moduleName) {
     case "tekito-na-module-id":
       return {
         Counter,
+        VisibilityToggle,
       };
     default:
       throw new Error(`Unknown module: ${moduleName}`);

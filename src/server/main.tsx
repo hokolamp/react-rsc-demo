@@ -26,24 +26,29 @@ const Delay: React.FC<React.PropsWithChildren<{ delay: number }>> = async ({
   );
 };
 
-const Counter = {
-  $$typeof: Symbol.for("react.client.reference"),
-  $$id: "tekito-na-file-id#Counter",
-} as unknown as React.ComponentType<{ step: number }>;
-
 const App: React.FC = () => (
-  <Page>
+  <VisibilityToggle>
     <Suspense fallback={<p>First delay...</p>}>
       <Delay delay={5}>
         <Suspense fallback={<p>Second delay...</p>}>
           <Delay delay={5}>
-            <Counter step={7} />
+            <Counter />
           </Delay>
         </Suspense>
       </Delay>
     </Suspense>
-  </Page>
+  </VisibilityToggle>
 );
+
+const VisibilityToggle = {
+  $$typeof: Symbol.for("react.client.reference"),
+  $$id: "tekito-na-file-id#VisibilityToggle",
+} as unknown as React.ComponentType<React.PropsWithChildren>;
+
+const Counter = {
+  $$typeof: Symbol.for("react.client.reference"),
+  $$id: "tekito-na-file-id#Counter",
+} as unknown as React.ComponentType;
 
 const bundlerConfig = {
   "tekito-na-file-id": {

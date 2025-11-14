@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-export const Counter = ({ step }: { step: number }) => {
+export const Counter = () => {
   const [count, setCount] = useState(0);
   return (
     <div>
       <p>{count}</p>
-      <button onClick={() => setCount(count + step)}>Click me</button>
+      <button onClick={() => setCount(count + 1)}>Click me</button>
     </div>
   );
 };
